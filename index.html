@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f97316">
+<meta name="theme-color" content="#f97316"><meta name="msapplication-navbutton-color" content="#f97316"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="color-scheme" content="light">
 <title>Smart EMI Calculator</title>
 <style>
@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
 body{height:100dvh;display:flex;flex-direction:column}
 header{flex:0 0 auto;background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;padding:calc(9px + env(safe-area-inset-top)) 16px 10px;box-shadow:0 3px 12px #9a341222;z-index:2}
-.headrow{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px}.logo{width:37px;height:37px;border-radius:12px;background:#fff;color:var(--orange2);display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 2px 8px #7c2d1230}.brand{font-size:10px;letter-spacing:1.4px;font-weight:800;opacity:.95}.title{font-size:18px;line-height:1.15;font-weight:850}.sub{font-size:10px;opacity:.93;margin-top:3px}
+.headrow{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:10px}.logo{display:none}.brand{font-size:10px;letter-spacing:1.4px;font-weight:800;opacity:.95}.title{font-size:18px;line-height:1.15;font-weight:850}.sub{font-size:10px;opacity:.93;margin-top:3px}
 main{width:100%;max-width:760px;margin:0 auto;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}
 .tab{min-width:0;border:1px solid #f3d1b9;background:#fff;color:#71401f;border-radius:11px;padding:9px 3px;font-size:11px;font-weight:800;line-height:1.2}
@@ -34,11 +34,11 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 @media(max-height:700px){header{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:7px}.logo{width:32px;height:32px}.title{font-size:16px}main{padding-top:6px}.tabs{margin-bottom:6px}.panel{padding:9px;margin-bottom:7px}h2{margin-bottom:6px}.field label{font-size:10px}input,select{height:34px}.result{padding:9px}.big{font-size:23px}.actions{margin-top:7px}.btn{min-height:35px}}
 @media(min-width:600px){main{padding-left:18px;padding-right:18px}.emi-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.emi-layout .panel{height:100%}.title{font-size:21px}}
 @media(max-width:350px){main{padding-left:8px;padding-right:8px}.panel{padding:9px}.tab{font-size:10px}.actions{gap:4px}.btn{font-size:10px}.fields{gap:5px}}
-@media print{html,body{height:auto;overflow:visible;background:#fff}header,footer,.tabs,.actions{display:none!important}main{overflow:visible;padding:0}.panel{box-shadow:none;break-inside:avoid}.hidden{display:none!important}.result{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{html,body{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}header,footer,.tabs,.actions{display:none!important}main{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important}.panel{width:100%!important;max-width:none!important;margin:0 0 16px!important;padding:18px!important;box-shadow:none!important;border:1px solid #ddd!important;break-inside:avoid;page-break-inside:avoid}.result{print-color-adjust:exact;-webkit-print-color-adjust:exact}#printOnly{display:block!important;position:static!important;width:100%!important;min-height:0!important;max-width:none!important;margin:0!important;padding:18mm 16mm!important;box-sizing:border-box!important;font:16pt/1.65 Arial,sans-serif!important;white-space:pre-wrap!important;color:#111!important}#printOnly h2{font-size:20pt!important;margin:0 0 18pt!important}#printOnly div{width:100%!important;font-size:14pt!important;overflow-wrap:anywhere!important}@page{size:A4;margin:12mm}}
 </style>
 </head>
 <body>
-<header><div class="headrow"><div class="logo">₹</div><div><div class="brand">SMART MONEY TOOLS</div><div class="title">Smart EMI Calculator</div><div class="sub">EMI, ब्याज और लोन का हिसाब — आसान भाषा में</div></div></div></header>
+<header><div class="headrow"><div class="logo">₹</div><div><div class="title">Smart EMI Calculator</div><div class="sub">EMI, ब्याज और लोन का हिसाब — आसान भाषा में</div></div></div></header>
 <main>
 <div class="tabs" role="tablist">
 <button class="tab active" data-tab="emi">EMI कैलकुलेटर</button>
@@ -94,7 +94,24 @@ function calcCompound(){const p=Math.max(0,+$('cp').value||0),r=Math.max(0,+$('c
 function activeResult(){const id=document.querySelector('section:not(.hidden)')?.id;return id==='simple'?calcSimple():id==='compound'?calcCompound():lastResult|| (calcEMI(),lastResult);}
 async function shareResult(text){try{if(navigator.share){await navigator.share({title:'Smart EMI Calculator',text});return;}}catch(e){if(e.name==='AbortError')return;}
 const wa='https://wa.me/?text='+encodeURIComponent(text);try{const w=window.open(wa,'_blank');if(!w)location.href=wa;}catch(e){location.href=wa;}}
-function printResult(text){const old=document.title;document.title='Smart-EMI-Calculator-Result';const printText=text;let box=document.createElement('div');box.id='printOnly';box.style.cssText='display:none;white-space:pre-wrap;font:16px/1.7 Arial;padding:24px;color:#111';box.innerHTML='<h2>Smart EMI Calculator</h2><div></div>';box.querySelector('div').textContent=printText;document.body.appendChild(box);const style=document.createElement('style');style.id='printTemp';style.textContent='@media print{body>*:not(#printOnly){display:none!important}#printOnly{display:block!important}}';document.head.appendChild(style);window.print();setTimeout(()=>{box.remove();style.remove();document.title=old;},700);}
+function printResult(text){
+ const oldTitle=document.title;
+ document.title='Smart EMI Calculator - Result';
+ const box=document.createElement('section');
+ box.id='printOnly';
+ const heading=document.createElement('h2');
+ heading.textContent='Smart EMI Calculator';
+ const content=document.createElement('div');
+ content.textContent=text;
+ box.appendChild(heading);box.appendChild(content);
+ document.body.appendChild(box);
+ const style=document.createElement('style');
+ style.id='printTemp';
+ style.textContent='@media print{body{display:block!important}body>*:not(#printOnly){display:none!important}#printOnly{display:block!important;width:100%!important;min-height:0!important;box-sizing:border-box!important}}';
+ document.head.appendChild(style);
+ window.print();
+ setTimeout(()=>{box.remove();style.remove();document.title=oldTitle;},1200);
+}
 function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));$(''+'main').scrollTop=0;}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.nav)));
