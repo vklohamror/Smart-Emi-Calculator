@@ -11,30 +11,36 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--orange);color:var(--ink)}
 body{height:100dvh;display:flex;flex-direction:column;background:var(--orange)}
 main{background:var(--bg);display:flex;flex-direction:column}
-header{flex:0 0 auto;background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;padding:calc(9px + env(safe-area-inset-top)) 16px 10px;box-shadow:0 3px 12px #9a341222;z-index:2}
-.headrow{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:10px}.logo{display:none}.brand{font-size:10px;letter-spacing:1.4px;font-weight:800;opacity:.95}.title{font-size:18px;line-height:1.15;font-weight:850}.sub{font-size:10px;opacity:.93;margin-top:3px}
-main{width:100%;max-width:760px;margin:0 auto;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px;flex:0 0 auto}
-.tab{min-width:0;border:1px solid #f3d1b9;background:#fff;color:#71401f;border-radius:11px;padding:9px 3px;font-size:11px;font-weight:800;line-height:1.2}
+header{flex:0 0 auto;background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;padding:calc(20px + env(safe-area-inset-top)) 16px 20px;box-shadow:0 3px 12px #9a341222;z-index:2}
+.headrow{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:10px}.logo{display:none}.brand{font-size:10px;letter-spacing:1.4px;font-weight:800;opacity:.95}.title{font-size:26px;line-height:1.15;font-weight:850}.sub{font-size:13px;opacity:.93;margin-top:5px}
+main{width:100%;max-width:760px;margin:0 auto;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;flex:0 0 auto}
+.tab{min-width:0;border:1px solid #f3d1b9;background:#fff;color:#71401f;border-radius:11px;padding:11px 3px;font-size:12px;font-weight:800;line-height:1.2}
 .tab.active{background:var(--orange);color:white;border-color:var(--orange);box-shadow:0 3px 8px #f9731633}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:9px;box-shadow:0 3px 12px #17203308}
-h2{font-size:14px;margin:0 0 9px;font-weight:850}.fields{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px}.field{min-width:0;margin:0 0 4px}.field label{display:flex;justify-content:space-between;gap:4px;font-size:11px;color:#4b5563;font-weight:700;margin-bottom:4px}
-input,select{width:100%;min-width:0;height:38px;border:1px solid #dce1e8;border-radius:9px;padding:7px 9px;font-size:15px;color:var(--ink);background:#fff;outline:none}
-input::placeholder{color:#b8bec8;opacity:1}input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 2px #f973161c}input[type=range]{height:25px;padding:0;accent-color:var(--orange);border:0;box-shadow:none}
-.result{background:#fff4e9;border:1px solid #fed7aa;border-radius:13px;padding:11px}
-.result small{color:#9a3412;font-size:10px;font-weight:800}.big{font-size:clamp(23px,6vw,30px);font-weight:900;color:#c2410c;margin:2px 0 8px;overflow-wrap:anywhere;line-height:1.12}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stat{background:#fff;border:1px solid #f1d4bd;border-radius:9px;padding:7px}.stat span{display:block;color:var(--muted);font-size:10px}.stat b{font-size:13px;overflow-wrap:anywhere}
-.bar{height:8px;background:#e5e7eb;border-radius:20px;overflow:hidden;display:flex;margin:9px 0 5px}.principal{background:#16a34a}.interest{background:#fb923c}
-.note{font-size:10px;color:var(--muted);line-height:1.4}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}.actions .btn{padding:8px 2px;font-size:10.5px}.btn{min-height:39px;border:0;border-radius:10px;padding:8px 5px;background:var(--orange);color:#fff;font-weight:800;font-size:11px}.btn.secondary{background:#fff;color:#394150;border:1px solid var(--line)}
-.ad-slot{display:none}.hidden{display:none!important}main>section{flex:0 0 auto}main>section>.panel{min-height:0;display:block}main>section>.panel>.result{margin-top:12px}main>section>.panel>.actions{margin-top:12px}
-.info-list{margin:0;padding-left:17px;font-size:12px;line-height:1.55;color:#465064}.info-list li{margin:5px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px #17203308}
+h2{font-size:15px;margin:0 0 9px;font-weight:850}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px}.field{min-width:0;margin:0 0 4px}.field label{display:flex;justify-content:space-between;gap:4px;font-size:12px;color:#4b5563;font-weight:700;margin-bottom:5px}
+input,select{width:100%;min-width:0;height:44px;border:1px solid #dce1e8;border-radius:10px;padding:7px 10px;font-size:16px;color:var(--ink);background:#fff;outline:none}
+input::placeholder{color:#b8bec8;opacity:1}input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 2px #f973161c}input[type=range]{height:28px;padding:0;accent-color:var(--orange);border:0;box-shadow:none}
+.result{background:#fff4e9;border:1px solid #fed7aa;border-radius:13px;padding:14px}
+.result small{color:#9a3412;font-size:11px;font-weight:800}.big{font-size:clamp(28px,8vw,36px);font-weight:900;color:#c2410c;margin:3px 0 10px;overflow-wrap:anywhere;line-height:1.12}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#fff;border:1px solid #f1d4bd;border-radius:10px;padding:9px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:14px;overflow-wrap:anywhere}
+.bar{height:9px;background:#e5e7eb;border-radius:20px;overflow:hidden;display:flex;margin:11px 0 6px}.principal{background:#16a34a}.interest{background:#fb923c}
+.note{font-size:11px;color:var(--muted);line-height:1.4}
+.actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:0}.btn{min-height:48px;border:0;border-radius:12px;padding:8px 6px;background:var(--orange);color:#fff;font-weight:800;font-size:14px}.btn.secondary{background:#fff;color:#394150;border:1px solid var(--line)}
+.ad-slot{display:none}.hidden{display:none!important}
+main>section:not(.hidden){display:flex;flex-direction:column;flex:1 0 auto}
+main>section:not(.hidden)>.panel{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:14px;margin-bottom:0}
+#info:not(.hidden)>.panel{flex:0 0 auto;display:block}
+.emi-layout{display:flex;flex-direction:column;gap:10px;flex:1 0 auto}
+.emi-layout .panel{margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.emi-layout .panel:first-child{flex:1 0 auto}.emi-layout .panel:last-child{flex:1.3 0 auto}
+.info-list{margin:0;padding-left:17px;font-size:13px;line-height:1.6;color:#465064}.info-list li{margin:6px 0}
 footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff;border-top:1px solid #f1d7c5;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #9a34120b;z-index:3}
 .nav{border:0;background:transparent;color:#737b89;border-radius:9px;padding:5px 2px 3px;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav .ico{font-size:17px;line-height:1.1}.nav.active{color:var(--orange2);background:#fff3e9}
-@media(max-height:700px){header{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:7px}.logo{width:32px;height:32px}.title{font-size:16px}main{padding-top:6px}.tabs{margin-bottom:6px}.panel{padding:9px;margin-bottom:7px}h2{margin-bottom:6px}.field label{font-size:10px}input,select{height:34px}.result{padding:9px}.big{font-size:23px}.actions{margin-top:7px}.btn{min-height:35px}}
-@media(min-width:600px){main{padding-left:18px;padding-right:18px}.emi-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;min-height:100%}.emi-layout .panel{height:100%}.title{font-size:21px}}
-@media(max-width:350px){main{padding-left:8px;padding-right:8px}.panel{padding:9px}.tab{font-size:10px}.actions{gap:4px}.btn{font-size:9px}.fields{gap:5px}}
+@media(max-height:700px){header{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px}.title{font-size:21px}.sub{font-size:11px;margin-top:3px}main{padding-top:6px}.tabs{margin-bottom:6px}.panel{padding:10px}h2{margin-bottom:6px}.field label{font-size:11px}input,select{height:38px}.result{padding:10px}.big{font-size:26px}.btn{min-height:40px}}
+@media(min-width:600px){main{padding-left:18px;padding-right:18px}.emi-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;min-height:100%}.emi-layout .panel{height:100%}.title{font-size:30px}}
+@media(max-width:350px){main{padding-left:8px;padding-right:8px}.panel{padding:10px}.tab{font-size:10px}.actions{gap:5px}.btn{font-size:12px}.fields{gap:6px}.title{font-size:22px}.sub{font-size:11px}}
 @media print{html,body{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}header,footer,.tabs,.actions{display:none!important}main{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important}.panel{width:100%!important;max-width:none!important;margin:0 0 16px!important;padding:18px!important;box-shadow:none!important;border:1px solid #ddd!important;break-inside:avoid;page-break-inside:avoid}.result{print-color-adjust:exact;-webkit-print-color-adjust:exact}#printOnly{display:block!important;position:static!important;width:100%!important;min-height:0!important;max-width:none!important;margin:0!important;padding:18mm 16mm!important;box-sizing:border-box!important;font:16pt/1.65 Arial,sans-serif!important;white-space:pre-wrap!important;color:#111!important}#printOnly h2{font-size:20pt!important;margin:0 0 18pt!important}#printOnly div{width:100%!important;font-size:14pt!important;overflow-wrap:anywhere!important}@page{size:A4;margin:12mm}}
 
 #printOnly{display:none}
@@ -47,6 +53,13 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
  #printOnly .print-text{font-size:13pt!important;line-height:1.8!important}
 }
 
+#sheet{position:fixed;inset:0;z-index:9000;background:#0008;display:none;align-items:flex-end;justify-content:center}
+#sheet.show{display:flex}
+#sheet .sh{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #0003}
+#sheet h3{margin:0 0 12px;font-size:15px;text-align:center;font-weight:850;color:#202633}
+#sheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sheet .btn{min-height:56px;font-size:14px;border-radius:13px}
+
 #pdfOverlay{position:fixed;inset:0;z-index:9999;background:#000b;display:none;flex-direction:column;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}
 #pdfOverlay.show{display:flex}
 #pdfOverlay .box{background:#fff;border-radius:14px;margin:10px 0;flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -55,7 +68,7 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 #pdfOverlay .bar2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
 #pdfOverlay .hint{font-size:11px;color:#687386;padding:6px 12px 0;text-align:center}
 #pdfToast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#202633;color:#fff;padding:9px 14px;border-radius:20px;font-size:12px;z-index:10000;display:none}
-@media print{#pdfOverlay,#pdfToast{display:none!important}}
+@media print{#pdfOverlay,#pdfToast,#sheet{display:none!important}}
 </style>
 </head>
 <body>
@@ -83,20 +96,20 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 <div class="stats"><div class="stat"><span>कुल ब्याज</span><b id="interestOut">₹6,618.56</b></div><div class="stat"><span>कुल भुगतान</span><b id="totalOut">₹1,06,618.56</b></div></div>
 <div class="bar"><div class="principal" id="pBar" style="width:93.8%"></div><div class="interest" id="iBar" style="width:6.2%"></div></div>
 <div class="note">हरा: मूल लोन · नारंगी: ब्याज</div></div>
-<div class="actions"><button class="btn" id="shareBtn">↗ शेयर करें</button><button class="btn secondary" id="savePdfBtn">⬇ PDF सेव</button><button class="btn secondary" id="printPdfBtn">🖨 प्रिंट</button><button class="btn secondary" id="resetBtn">रीसेट</button></div>
+<div class="actions"><button class="btn openSheet">📄 PDF / प्रिंट / शेयर</button><button class="btn secondary" id="resetBtn">रीसेट</button></div>
 </div></div>
 </section>
 <section id="simple" class="hidden">
 <div class="panel"><h2>साधारण ब्याज (Simple Interest)</h2>
 <div class="fields"><div class="field"><label>मूल राशि</label><input id="sp" type="number" min="0" placeholder="उदाहरण: 50000"></div><div class="field"><label>सालाना दर (%)</label><input id="sr" type="number" min="0" step=".1" placeholder="उदाहरण: 10"></div><div class="field"><label>समय (साल)</label><input id="st" type="number" min="0" step=".1" placeholder="उदाहरण: 2"></div></div>
 <div class="result"><small>कुल ब्याज</small><div class="big" id="siOut">₹10,000.00</div><div class="stats"><div class="stat"><span>मूल राशि</span><b id="spOut">₹50,000.00</b></div><div class="stat"><span>कुल रकम</span><b id="saOut">₹60,000.00</b></div></div></div>
-<div class="actions"><button class="btn" id="shareSimple">↗ शेयर करें</button><button class="btn secondary" id="savePdfSimple">⬇ PDF सेव</button><button class="btn secondary" id="printPdfSimple">🖨 प्रिंट</button><button class="btn secondary" id="resetSimple">रीसेट</button></div></div>
+<div class="actions"><button class="btn openSheet">📄 PDF / प्रिंट / शेयर</button><button class="btn secondary" id="resetSimple">रीसेट</button></div></div>
 </section>
 <section id="compound" class="hidden">
 <div class="panel"><h2>चक्रवृद्धि ब्याज (Compound Interest)</h2>
 <div class="fields"><div class="field"><label>मूल राशि</label><input id="cp" type="number" min="0" placeholder="उदाहरण: 50000"></div><div class="field"><label>सालाना दर (%)</label><input id="cr" type="number" min="0" step=".1" placeholder="उदाहरण: 10"></div><div class="field"><label>समय (साल)</label><input id="ct" type="number" min="0" step=".1" placeholder="उदाहरण: 2"></div><div class="field"><label>ब्याज जुड़ने का समय</label><select id="cf"><option value="1">सालाना</option><option value="2">छमाही</option><option value="4">तिमाही</option><option value="12">मासिक</option></select></div></div>
 <div class="result"><small>चक्रवृद्धि ब्याज</small><div class="big" id="ciOut">₹10,500.00</div><div class="stats"><div class="stat"><span>मूल राशि</span><b id="cpOut">₹50,000.00</b></div><div class="stat"><span>कुल रकम</span><b id="caOut">₹60,500.00</b></div></div></div>
-<div class="actions"><button class="btn" id="shareCompound">↗ शेयर करें</button><button class="btn secondary" id="savePdfCompound">⬇ PDF सेव</button><button class="btn secondary" id="printPdfCompound">🖨 प्रिंट</button><button class="btn secondary" id="resetCompound">रीसेट</button></div></div>
+<div class="actions"><button class="btn openSheet">📄 PDF / प्रिंट / शेयर</button><button class="btn secondary" id="resetCompound">रीसेट</button></div></div>
 </section>
 <section id="info" class="hidden"><div class="panel"><h2>जरूरी जानकारी</h2><ul class="info-list"><li>यह कैलकुलेटर अनुमानित गणना देता है।</li><li>बैंक की वास्तविक EMI में प्रोसेसिंग फीस, टैक्स, ब्याज दर और भुगतान की तारीख से अंतर हो सकता है।</li><li>लोन लेने से पहले बैंक की सभी शर्तें ध्यान से जांचें।</li></ul><p class="note">Smart EMI Calculator · SMART MONEY TOOLS · मुफ्त उपयोग</p></div></section>
 </main>
@@ -107,6 +120,12 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 <button class="nav" data-nav="info"><span class="ico">ⓘ</span>जानकारी</button>
 </footer>
 <div id="printOnly"><h1>Smart EMI Calculator</h1><div class="print-text" id="printText"></div></div>
+<div id="sheet"><div class="sh"><h3>आप क्या करना चाहते हैं?</h3><div class="grid">
+<button class="btn" id="shShare">↗ शेयर करें</button>
+<button class="btn" id="shPdf">⬇ PDF सेव</button>
+<button class="btn" id="shPrint">🖨 प्रिंट</button>
+<button class="btn secondary" id="shBack">← वापस</button>
+</div></div></div>
 <div id="pdfOverlay"><div class="box"><div class="hint" id="pdfHint">PDF तैयार है</div><div class="pv"><img id="pdfImg" alt="PDF Preview"></div><div class="bar2"><a class="btn" id="pdfDl" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">⬇ डाउनलोड</a><button class="btn secondary" id="pdfShareBtn">↗ शेयर / खोलें</button><button class="btn secondary" id="pdfCloseBtn">बंद करें</button></div></div></div><div id="pdfToast"></div>
 <script>
 const $=id=>document.getElementById(id);let lastResult='';
@@ -114,9 +133,12 @@ function money(n){const c=$('currency')?.value||'INR';try{return new Intl.Number
 function calcEMI(){const P=Math.max(0,Number($('amount').value)||0),annual=Math.max(0,Number($('rate').value)||0),n=Math.max(1,Math.min(600,Math.floor(Number($('months').value)||1))),r=annual/1200;const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),total=emi*n,interest=total-P;$('rateVal').textContent=annual.toFixed(1)+'%';$('emiOut').textContent=money(emi);$('interestOut').textContent=money(interest);$('totalOut').textContent=money(total);const pp=total>0?Math.max(0,Math.min(100,P/total*100)):0;$('pBar').style.width=pp+'%';$('iBar').style.width=(100-pp)+'%';lastResult=`Smart EMI Calculator\nलोन राशि: ${money(P)}\nब्याज दर: ${annual}% सालाना\nअवधि: ${n} महीने\nमासिक EMI: ${money(emi)}\nकुल ब्याज: ${money(interest)}\nकुल भुगतान: ${money(total)}`;}
 function calcSimple(){const p=Math.max(0,+$('sp').value||0),r=Math.max(0,+$('sr').value||0),t=Math.max(0,+$('st').value||0),i=p*r*t/100;$('siOut').textContent=money(i);$('spOut').textContent=money(p);$('saOut').textContent=money(p+i);return `साधारण ब्याज\nमूल राशि: ${money(p)}\nदर: ${r}%\nसमय: ${t} साल\nकुल ब्याज: ${money(i)}\nकुल रकम: ${money(p+i)}`;}
 function calcCompound(){const p=Math.max(0,+$('cp').value||0),r=Math.max(0,+$('cr').value||0),t=Math.max(0,+$('ct').value||0),f=+$('cf').value||1,a=p*Math.pow(1+r/(100*f),f*t),i=a-p;$('ciOut').textContent=money(i);$('cpOut').textContent=money(p);$('caOut').textContent=money(a);return `चक्रवृद्धि ब्याज\nमूल राशि: ${money(p)}\nदर: ${r}%\nसमय: ${t} साल\nकुल ब्याज: ${money(i)}\nकुल रकम: ${money(a)}`;}
-function activeResult(){const id=document.querySelector('section:not(.hidden)')?.id;return id==='simple'?calcSimple():id==='compound'?calcCompound():lastResult|| (calcEMI(),lastResult);}
-async function shareResult(text){try{if(navigator.share){await navigator.share({title:'Smart EMI Calculator',text});return;}}catch(e){if(e.name==='AbortError')return;}
-const wa='https://wa.me/?text='+encodeURIComponent(text);try{const w=window.open(wa,'_blank');if(!w)location.href=wa;}catch(e){location.href=wa;}}
+function activeResult(){const id=document.querySelector('main section:not(.hidden)')?.id;return id==='simple'?calcSimple():id==='compound'?calcCompound():(calcEMI(),lastResult);}
+async function shareResult(text){
+ const cap=window.Capacitor;
+ try{if(cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.Plugins&&cap.Plugins.Share){await cap.Plugins.Share.share({title:'Smart EMI Calculator',text});return;}}catch(e){if(/cancel/i.test(String((e&&e.message)||e)))return;}
+ try{if(navigator.share){await navigator.share({title:'Smart EMI Calculator',text});return;}}catch(e){if(e.name==='AbortError')return;}
+ const wa='https://wa.me/?text='+encodeURIComponent(text);try{const w=window.open(wa,'_blank');if(!w)location.href=wa;}catch(e){location.href=wa;}}
 function printResult(text){
  const area=$('printText');
  area.textContent=String(text);
@@ -126,15 +148,12 @@ function printResult(text){
  setTimeout(()=>{try{window.print();}catch(e){restore();alert('प्रिंट सुविधा उपलब्ध नहीं हुई। कृपया Chrome में वेबसाइट खोलकर प्रिंट / PDF चुनें।')}},150);
  setTimeout(restore,120000);
 }
-function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));$(''+'main').scrollTop=0;}
+function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));document.querySelector('main').scrollTop=0;}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.nav)));
 ['amount','rate','months','currency'].forEach(id=>$(id).addEventListener('input',calcEMI));
 ['sp','sr','st'].forEach(id=>$(id).addEventListener('input',calcSimple));
 ['cp','cr','ct','cf'].forEach(id=>$(id).addEventListener('input',calcCompound));
-$('shareBtn').onclick=()=>shareResult(activeResult());
-$('shareSimple').onclick=()=>shareResult(calcSimple());
-$('shareCompound').onclick=()=>shareResult(calcCompound());
 $('resetBtn').onclick=()=>{$('amount').value='';$('rate').value=12;$('months').value='';$('currency').value='INR';calcEMI();};
 $('resetSimple').onclick=()=>{$('sp').value='';$('sr').value='';$('st').value='';calcSimple();};
 $('resetCompound').onclick=()=>{$('cp').value='';$('cr').value='';$('ct').value='';$('cf').value=1;calcCompound();};
@@ -208,7 +227,7 @@ async function savePdf(text){
  try{
   const p=lastPdf=buildPdf(text);
   if(window.Android&&typeof window.Android.savePdf==='function'){
-   const r=new FileReader();r.onload=()=>{window.Android.savePdf(String(r.result).split(',')[1],p.name);toast('PDF सेव हो गई')};r.readAsDataURL(p.blob);return;
+   const r=new FileReader();r.onload=()=>{window.Android.savePdf(String(r.result).split(',')[1],p.name)};r.readAsDataURL(p.blob);return;
   }
   if(await sharePdfFile(p)){toast('PDF तैयार');return}
   if(!isMobile){const u=URL.createObjectURL(p.blob),a=document.createElement('a');a.href=u;a.download=p.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('PDF डाउनलोड हो रही है');return}
@@ -224,9 +243,16 @@ async function printPdf(text){
 }
 $('pdfCloseBtn').onclick=()=>$('pdfOverlay').classList.remove('show');
 $('pdfShareBtn').onclick=async()=>{if(!lastPdf)return;if(await sharePdfFile(lastPdf))return;try{window.open(lastPdf.url,'_blank')||(location.href=lastPdf.url)}catch(e){$('pdfDl').click()}};
-$('savePdfBtn').onclick=()=>savePdf(activeResult());$('printPdfBtn').onclick=()=>printPdf(activeResult());
-$('savePdfSimple').onclick=()=>savePdf(calcSimple());$('printPdfSimple').onclick=()=>printPdf(calcSimple());
-$('savePdfCompound').onclick=()=>savePdf(calcCompound());$('printPdfCompound').onclick=()=>printPdf(calcCompound());
+
+/* ===== एक बटन: शेयर / PDF सेव / प्रिंट / वापस ===== */
+function openSheet(){$('sheet').classList.add('show')}
+function closeSheet(){$('sheet').classList.remove('show')}
+document.querySelectorAll('.openSheet').forEach(b=>b.addEventListener('click',openSheet));
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
+$('shBack').onclick=closeSheet;
+$('shShare').onclick=()=>{closeSheet();shareResult(activeResult())};
+$('shPdf').onclick=()=>{closeSheet();savePdf(activeResult())};
+$('shPrint').onclick=()=>{closeSheet();printPdf(activeResult())};
 calcEMI();calcSimple();calcCompound();
 </script>
 </body></html>
