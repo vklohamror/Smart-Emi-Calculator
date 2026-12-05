@@ -20,13 +20,13 @@ main{width:100%;max-width:760px;margin:0 auto;flex:1;min-height:0;overflow-y:aut
 .panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:9px;box-shadow:0 3px 12px #17203308}
 h2{font-size:14px;margin:0 0 9px;font-weight:850}.fields{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px}.field{min-width:0;margin:0 0 4px}.field label{display:flex;justify-content:space-between;gap:4px;font-size:11px;color:#4b5563;font-weight:700;margin-bottom:4px}
 input,select{width:100%;min-width:0;height:38px;border:1px solid #dce1e8;border-radius:9px;padding:7px 9px;font-size:15px;color:var(--ink);background:#fff;outline:none}
-input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 2px #f973161c}input[type=range]{height:25px;padding:0;accent-color:var(--orange);border:0;box-shadow:none}
+input::placeholder{color:#b8bec8;opacity:1}input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 2px #f973161c}input[type=range]{height:25px;padding:0;accent-color:var(--orange);border:0;box-shadow:none}
 .result{background:#fff4e9;border:1px solid #fed7aa;border-radius:13px;padding:11px}
 .result small{color:#9a3412;font-size:10px;font-weight:800}.big{font-size:clamp(23px,6vw,30px);font-weight:900;color:#c2410c;margin:2px 0 8px;overflow-wrap:anywhere;line-height:1.12}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.stat{background:#fff;border:1px solid #f1d4bd;border-radius:9px;padding:7px}.stat span{display:block;color:var(--muted);font-size:10px}.stat b{font-size:13px;overflow-wrap:anywhere}
 .bar{height:8px;background:#e5e7eb;border-radius:20px;overflow:hidden;display:flex;margin:9px 0 5px}.principal{background:#16a34a}.interest{background:#fb923c}
 .note{font-size:10px;color:var(--muted);line-height:1.4}
-.actions{display:grid;grid-template-columns:1fr 1fr 1fr .8fr;gap:6px;margin-top:9px}.btn{min-height:39px;border:0;border-radius:10px;padding:8px 5px;background:var(--orange);color:#fff;font-weight:800;font-size:11px}.btn.secondary{background:#fff;color:#394150;border:1px solid var(--line)}
+.actions{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:6px;margin-top:9px}.btn{min-height:39px;border:0;border-radius:10px;padding:8px 5px;background:var(--orange);color:#fff;font-weight:800;font-size:11px}.btn.secondary{background:#fff;color:#394150;border:1px solid var(--line)}
 .ad-slot{display:none}.hidden{display:none!important}
 .info-list{margin:0;padding-left:17px;font-size:12px;line-height:1.55;color:#465064}.info-list li{margin:5px 0}
 footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff;border-top:1px solid #f1d7c5;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #9a34120b;z-index:3}
@@ -36,6 +36,16 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 @media(min-width:600px){main{padding-left:18px;padding-right:18px}.emi-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.emi-layout .panel{height:100%}.title{font-size:21px}}
 @media(max-width:350px){main{padding-left:8px;padding-right:8px}.panel{padding:9px}.tab{font-size:10px}.actions{gap:4px}.btn{font-size:9px}.fields{gap:5px}}
 @media print{html,body{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}header,footer,.tabs,.actions{display:none!important}main{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important}.panel{width:100%!important;max-width:none!important;margin:0 0 16px!important;padding:18px!important;box-shadow:none!important;border:1px solid #ddd!important;break-inside:avoid;page-break-inside:avoid}.result{print-color-adjust:exact;-webkit-print-color-adjust:exact}#printOnly{display:block!important;position:static!important;width:100%!important;min-height:0!important;max-width:none!important;margin:0!important;padding:18mm 16mm!important;box-sizing:border-box!important;font:16pt/1.65 Arial,sans-serif!important;white-space:pre-wrap!important;color:#111!important}#printOnly h2{font-size:20pt!important;margin:0 0 18pt!important}#printOnly div{width:100%!important;font-size:14pt!important;overflow-wrap:anywhere!important}@page{size:A4;margin:12mm}}
+
+#printOnly{display:none}
+@media print{
+ @page{size:A4;margin:15mm}
+ html,body{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}
+ body.printing>*:not(#printOnly){display:none!important}
+ body.printing #printOnly{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;color:#111!important;font:12pt/1.65 Arial,"Noto Sans Devanagari",sans-serif!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+ #printOnly h1{font-size:20pt!important;text-align:center!important;color:#c2410c!important;border-bottom:2px solid #f97316!important;padding-bottom:10pt!important;margin:0 0 20pt!important}
+ #printOnly .print-text{font-size:13pt!important;line-height:1.8!important}
+}
 </style>
 </head>
 <body>
@@ -51,8 +61,8 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 <div class="panel">
 <h2>लोन की जानकारी</h2>
 <div class="fields">
-<div class="field"><label for="amount">लोन राशि</label><input id="amount" type="number" min="1" value="100000" inputmode="decimal"></div>
-<div class="field"><label for="months">अवधि (महीने)</label><input id="months" type="number" min="1" max="600" value="12" inputmode="numeric"></div>
+<div class="field"><label for="amount">लोन राशि</label><input id="amount" type="number" min="1" placeholder="उदाहरण: 100000" inputmode="decimal"></div>
+<div class="field"><label for="months">अवधि (महीने)</label><input id="months" type="number" min="1" max="600" placeholder="उदाहरण: 12" inputmode="numeric"></div>
 <div class="field"><label for="rate">सालाना ब्याज <b id="rateVal">12%</b></label><input id="rate" type="range" min="0" max="36" step=".1" value="12"></div>
 <div class="field"><label for="currency">मुद्रा</label><select id="currency"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="AED">AED (د.إ)</option><option value="GBP">GBP (£)</option></select></div>
 </div>
@@ -63,20 +73,20 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 <div class="stats"><div class="stat"><span>कुल ब्याज</span><b id="interestOut">₹6,618.56</b></div><div class="stat"><span>कुल भुगतान</span><b id="totalOut">₹1,06,618.56</b></div></div>
 <div class="bar"><div class="principal" id="pBar" style="width:93.8%"></div><div class="interest" id="iBar" style="width:6.2%"></div></div>
 <div class="note">हरा: मूल लोन · नारंगी: ब्याज</div></div>
-<div class="actions"><button class="btn" id="shareBtn">↗ शेयर करें</button><button class="btn secondary" id="pdfBtn">PDF सेव</button><button class="btn secondary" id="printBtn">प्रिंट</button><button class="btn secondary" id="resetBtn">रीसेट</button></div>
+<div class="actions"><button class="btn" id="shareBtn">↗ शेयर करें</button><button class="btn secondary" id="printPdfBtn">प्रिंट / PDF</button><button class="btn secondary" id="resetBtn">रीसेट</button></div>
 </div></div>
 </section>
 <section id="simple" class="hidden">
 <div class="panel"><h2>साधारण ब्याज (Simple Interest)</h2>
-<div class="fields"><div class="field"><label>मूल राशि</label><input id="sp" type="number" value="50000" min="0"></div><div class="field"><label>सालाना दर (%)</label><input id="sr" type="number" value="10" min="0" step=".1"></div><div class="field"><label>समय (साल)</label><input id="st" type="number" value="2" min="0" step=".1"></div></div>
+<div class="fields"><div class="field"><label>मूल राशि</label><input id="sp" type="number" min="0" placeholder="उदाहरण: 50000"></div><div class="field"><label>सालाना दर (%)</label><input id="sr" type="number" min="0" step=".1" placeholder="उदाहरण: 10"></div><div class="field"><label>समय (साल)</label><input id="st" type="number" min="0" step=".1" placeholder="उदाहरण: 2"></div></div>
 <div class="result"><small>कुल ब्याज</small><div class="big" id="siOut">₹10,000.00</div><div class="stats"><div class="stat"><span>मूल राशि</span><b id="spOut">₹50,000.00</b></div><div class="stat"><span>कुल रकम</span><b id="saOut">₹60,000.00</b></div></div></div>
-<div class="actions"><button class="btn" id="shareSimple">↗ शेयर करें</button><button class="btn secondary" id="pdfSimple">PDF सेव</button><button class="btn secondary" id="printSimple">प्रिंट</button><button class="btn secondary" id="resetSimple">रीसेट</button></div></div>
+<div class="actions"><button class="btn" id="shareSimple">↗ शेयर करें</button><button class="btn secondary" id="printPdfSimple">प्रिंट / PDF</button><button class="btn secondary" id="resetSimple">रीसेट</button></div></div>
 </section>
 <section id="compound" class="hidden">
 <div class="panel"><h2>चक्रवृद्धि ब्याज (Compound Interest)</h2>
-<div class="fields"><div class="field"><label>मूल राशि</label><input id="cp" type="number" value="50000" min="0"></div><div class="field"><label>सालाना दर (%)</label><input id="cr" type="number" value="10" min="0" step=".1"></div><div class="field"><label>समय (साल)</label><input id="ct" type="number" value="2" min="0" step=".1"></div><div class="field"><label>ब्याज जुड़ने का समय</label><select id="cf"><option value="1">सालाना</option><option value="2">छमाही</option><option value="4">तिमाही</option><option value="12">मासिक</option></select></div></div>
+<div class="fields"><div class="field"><label>मूल राशि</label><input id="cp" type="number" min="0" placeholder="उदाहरण: 50000"></div><div class="field"><label>सालाना दर (%)</label><input id="cr" type="number" min="0" step=".1" placeholder="उदाहरण: 10"></div><div class="field"><label>समय (साल)</label><input id="ct" type="number" min="0" step=".1" placeholder="उदाहरण: 2"></div><div class="field"><label>ब्याज जुड़ने का समय</label><select id="cf"><option value="1">सालाना</option><option value="2">छमाही</option><option value="4">तिमाही</option><option value="12">मासिक</option></select></div></div>
 <div class="result"><small>चक्रवृद्धि ब्याज</small><div class="big" id="ciOut">₹10,500.00</div><div class="stats"><div class="stat"><span>मूल राशि</span><b id="cpOut">₹50,000.00</b></div><div class="stat"><span>कुल रकम</span><b id="caOut">₹60,500.00</b></div></div></div>
-<div class="actions"><button class="btn" id="shareCompound">↗ शेयर करें</button><button class="btn secondary" id="pdfCompound">PDF सेव</button><button class="btn secondary" id="printCompound">प्रिंट</button><button class="btn secondary" id="resetCompound">रीसेट</button></div></div>
+<div class="actions"><button class="btn" id="shareCompound">↗ शेयर करें</button><button class="btn secondary" id="printPdfCompound">प्रिंट / PDF</button><button class="btn secondary" id="resetCompound">रीसेट</button></div></div>
 </section>
 <section id="info" class="hidden"><div class="panel"><h2>जरूरी जानकारी</h2><ul class="info-list"><li>यह कैलकुलेटर अनुमानित गणना देता है।</li><li>बैंक की वास्तविक EMI में प्रोसेसिंग फीस, टैक्स, ब्याज दर और भुगतान की तारीख से अंतर हो सकता है।</li><li>लोन लेने से पहले बैंक की सभी शर्तें ध्यान से जांचें।</li></ul><p class="note">Smart EMI Calculator · SMART MONEY TOOLS · मुफ्त उपयोग</p></div></section>
 </main>
@@ -95,22 +105,14 @@ function calcCompound(){const p=Math.max(0,+$('cp').value||0),r=Math.max(0,+$('c
 function activeResult(){const id=document.querySelector('section:not(.hidden)')?.id;return id==='simple'?calcSimple():id==='compound'?calcCompound():lastResult|| (calcEMI(),lastResult);}
 async function shareResult(text){try{if(navigator.share){await navigator.share({title:'Smart EMI Calculator',text});return;}}catch(e){if(e.name==='AbortError')return;}
 const wa='https://wa.me/?text='+encodeURIComponent(text);try{const w=window.open(wa,'_blank');if(!w)location.href=wa;}catch(e){location.href=wa;}}
-function printResult(text,mode='print'){
- // A separate, clean A4 print document avoids the app's flex layout affecting print size.
- const frame=document.createElement('iframe');
- frame.setAttribute('aria-hidden','true');
- frame.style.cssText='position:fixed;left:-12000px;top:0;width:210mm;height:297mm;border:0;';
- document.body.appendChild(frame);
- const doc=frame.contentDocument;
- const safeText=String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- doc.open();
- doc.write(`<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart EMI Calculator - Result</title><style>
- @page{size:A4;margin:18mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#171717;font-family:Arial,"Noto Sans Devanagari",sans-serif}body{font-size:14pt;line-height:1.65}.sheet{width:100%;max-width:174mm;margin:0 auto;padding:0}.heading{font-size:22pt;font-weight:800;text-align:center;color:#c2410c;margin:0 0 7mm;padding-bottom:5mm;border-bottom:2px solid #f97316}.result{font-size:14pt;white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:12px;justify-content:center;margin:10mm 0}.actions button{border:0;border-radius:8px;padding:12px 18px;background:#f97316;color:#fff;font-size:12pt;font-weight:bold}.hint{text-align:center;color:#555;font-size:10pt;margin-top:8mm}@media print{.actions,.hint{display:none!important}.sheet{max-width:none;width:100%}}
- </style></head><body><main class="sheet"><h1 class="heading">Smart EMI Calculator</h1><div class="result">${safeText}</div><div class="actions"><button onclick="window.print()">${mode==='pdf'?'PDF सेव करें':'प्रिंट करें'}</button></div><p class="hint">PDF के लिए प्रिंट स्क्रीन में “Save as PDF” चुनें।</p></main><script>window.onload=()=>setTimeout(()=>window.print(),350);window.onafterprint=()=>parent.postMessage('smart-emi-print-done','*');<\/script></body></html>`);
- doc.close();
- const cleanup=()=>{try{frame.remove()}catch(e){}};
- frame.contentWindow.addEventListener('afterprint',cleanup,{once:true});
- setTimeout(cleanup,120000);
+function printResult(text){
+ const area=$('printText');
+ area.textContent=String(text);
+ document.body.classList.add('printing');
+ const restore=()=>document.body.classList.remove('printing');
+ window.addEventListener('afterprint',restore,{once:true});
+ setTimeout(()=>{try{window.print();}catch(e){restore();alert('प्रिंट सुविधा उपलब्ध नहीं हुई। कृपया Chrome में वेबसाइट खोलकर प्रिंट / PDF चुनें।')}},150);
+ setTimeout(restore,120000);
 }
 function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));$(''+'main').scrollTop=0;}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
@@ -118,12 +120,12 @@ document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>show
 ['amount','rate','months','currency'].forEach(id=>$(id).addEventListener('input',calcEMI));
 ['sp','sr','st'].forEach(id=>$(id).addEventListener('input',calcSimple));
 ['cp','cr','ct','cf'].forEach(id=>$(id).addEventListener('input',calcCompound));
-$('shareBtn').onclick=()=>shareResult(activeResult());$('pdfBtn').onclick=()=>printResult(activeResult(),'pdf');$('printBtn').onclick=()=>printResult(activeResult(),'print');
-$('shareSimple').onclick=()=>shareResult(calcSimple());$('pdfSimple').onclick=()=>printResult(calcSimple(),'pdf');$('printSimple').onclick=()=>printResult(calcSimple(),'print');
-$('shareCompound').onclick=()=>shareResult(calcCompound());$('pdfCompound').onclick=()=>printResult(calcCompound(),'pdf');$('printCompound').onclick=()=>printResult(calcCompound(),'print');
-$('resetBtn').onclick=()=>{$('amount').value=100000;$('rate').value=12;$('months').value=12;$('currency').value='INR';calcEMI();};
-$('resetSimple').onclick=()=>{$('sp').value=50000;$('sr').value=10;$('st').value=2;calcSimple();};
-$('resetCompound').onclick=()=>{$('cp').value=50000;$('cr').value=10;$('ct').value=2;$('cf').value=1;calcCompound();};
+$('shareBtn').onclick=()=>shareResult(activeResult());$('printPdfBtn').onclick=()=>printResult(activeResult());
+$('shareSimple').onclick=()=>shareResult(calcSimple());$('printPdfSimple').onclick=()=>printResult(calcSimple());
+$('shareCompound').onclick=()=>shareResult(calcCompound());$('printPdfCompound').onclick=()=>printResult(calcCompound());
+$('resetBtn').onclick=()=>{$('amount').value='';$('rate').value=12;$('months').value='';$('currency').value='INR';calcEMI();};
+$('resetSimple').onclick=()=>{$('sp').value='';$('sr').value='';$('st').value='';calcSimple();};
+$('resetCompound').onclick=()=>{$('cp').value='';$('cr').value='';$('ct').value='';$('cf').value=1;calcCompound();};
 calcEMI();calcSimple();calcCompound();
 </script>
 </body></html>
