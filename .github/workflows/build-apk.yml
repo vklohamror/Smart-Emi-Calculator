@@ -59,7 +59,21 @@ jobs:
             mkdir -p assets
             cp logo.png assets/icon-only.png
             cp logo.png assets/icon-foreground.png
-            npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' || echo "logo step skipped"
+            python3 - <<'PY'
+          import zlib, struct
+          w = h = 1024
+          raw = b''.join(b'\x00' + b'\xff\xff\xff' * w for _ in range(h))
+          def chunk(t, d):
+              c = struct.pack('>I', len(d)) + t + d
+              return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+          png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b'')
+          open('assets/icon-background.png', 'wb').write(png)
+          PY
+            npx --yes @capacitor/assets@3 generate --android || echo "logo step skipped"
+            if ! ls android/app/src/main/res/mipmap-*/ic_launcher_background.* > /dev/null 2>&1; then
+              echo "adaptive background missing, using simple icon"
+              rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            fi
           else
             echo "logo.png not found, default icon will be used"
           fi
