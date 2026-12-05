@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f97316"><meta name="msapplication-navbutton-color" content="#f97316"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff8f2"><meta name="msapplication-navbutton-color" content="#f97316"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="color-scheme" content="light">
 <title>Smart EMI Calculator</title>
 <style>
 :root{--orange:#f97316;--orange2:#ea580c;--ink:#202633;--muted:#687386;--line:#e9eaf0;--bg:#fff8f2;--card:#fff;--green:#15803d}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--orange);color:var(--ink)}
 body{height:100dvh;display:flex;flex-direction:column;background:var(--orange)}
-main{background:var(--bg)}
+main{background:var(--bg);display:flex;flex-direction:column}
 header{flex:0 0 auto;background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;padding:calc(9px + env(safe-area-inset-top)) 16px 10px;box-shadow:0 3px 12px #9a341222;z-index:2}
 .headrow{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:10px}.logo{display:none}.brand{font-size:10px;letter-spacing:1.4px;font-weight:800;opacity:.95}.title{font-size:18px;line-height:1.15;font-weight:850}.sub{font-size:10px;opacity:.93;margin-top:3px}
 main{width:100%;max-width:760px;margin:0 auto;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 10px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px;flex:0 0 auto}
 .tab{min-width:0;border:1px solid #f3d1b9;background:#fff;color:#71401f;border-radius:11px;padding:9px 3px;font-size:11px;font-weight:800;line-height:1.2}
 .tab.active{background:var(--orange);color:white;border-color:var(--orange);box-shadow:0 3px 8px #f9731633}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:9px;box-shadow:0 3px 12px #17203308}
@@ -27,13 +27,13 @@ input::placeholder{color:#b8bec8;opacity:1}input:focus,select:focus{border-color
 .bar{height:8px;background:#e5e7eb;border-radius:20px;overflow:hidden;display:flex;margin:9px 0 5px}.principal{background:#16a34a}.interest{background:#fb923c}
 .note{font-size:10px;color:var(--muted);line-height:1.4}
 .actions{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:6px;margin-top:9px}.btn{min-height:39px;border:0;border-radius:10px;padding:8px 5px;background:var(--orange);color:#fff;font-weight:800;font-size:11px}.btn.secondary{background:#fff;color:#394150;border:1px solid var(--line)}
-.ad-slot{display:none}.hidden{display:none!important}
+.ad-slot{display:none}.hidden{display:none!important}main>section{flex:1 0 auto}main>section>.panel{min-height:100%;display:flex;flex-direction:column}main>section>.panel>.result{margin-top:auto}main>section>.panel>.actions{margin-top:12px}
 .info-list{margin:0;padding-left:17px;font-size:12px;line-height:1.55;color:#465064}.info-list li{margin:5px 0}
 footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fff;border-top:1px solid #f1d7c5;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #9a34120b;z-index:3}
 .nav{border:0;background:transparent;color:#737b89;border-radius:9px;padding:5px 2px 3px;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav .ico{font-size:17px;line-height:1.1}.nav.active{color:var(--orange2);background:#fff3e9}
 @media(max-height:700px){header{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:7px}.logo{width:32px;height:32px}.title{font-size:16px}main{padding-top:6px}.tabs{margin-bottom:6px}.panel{padding:9px;margin-bottom:7px}h2{margin-bottom:6px}.field label{font-size:10px}input,select{height:34px}.result{padding:9px}.big{font-size:23px}.actions{margin-top:7px}.btn{min-height:35px}}
-@media(min-width:600px){main{padding-left:18px;padding-right:18px}.emi-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.emi-layout .panel{height:100%}.title{font-size:21px}}
+@media(min-width:600px){main{padding-left:18px;padding-right:18px}.emi-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;min-height:100%}.emi-layout .panel{height:100%}.title{font-size:21px}}
 @media(max-width:350px){main{padding-left:8px;padding-right:8px}.panel{padding:9px}.tab{font-size:10px}.actions{gap:4px}.btn{font-size:9px}.fields{gap:5px}}
 @media print{html,body{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}header,footer,.tabs,.actions{display:none!important}main{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0!important;padding:0!important}.panel{width:100%!important;max-width:none!important;margin:0 0 16px!important;padding:18px!important;box-shadow:none!important;border:1px solid #ddd!important;break-inside:avoid;page-break-inside:avoid}.result{print-color-adjust:exact;-webkit-print-color-adjust:exact}#printOnly{display:block!important;position:static!important;width:100%!important;min-height:0!important;max-width:none!important;margin:0!important;padding:18mm 16mm!important;box-sizing:border-box!important;font:16pt/1.65 Arial,sans-serif!important;white-space:pre-wrap!important;color:#111!important}#printOnly h2{font-size:20pt!important;margin:0 0 18pt!important}#printOnly div{width:100%!important;font-size:14pt!important;overflow-wrap:anywhere!important}@page{size:A4;margin:12mm}}
 
@@ -96,6 +96,7 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 <button class="nav" data-nav="compound"><span class="ico">∑</span>चक्रवृद्धि</button>
 <button class="nav" data-nav="info"><span class="ico">ⓘ</span>जानकारी</button>
 </footer>
+<div id="printOnly"><h1>Smart EMI Calculator</h1><div class="print-text" id="printText"></div></div>
 <script>
 const $=id=>document.getElementById(id);let lastResult='';
 function money(n){const c=$('currency')?.value||'INR';try{return new Intl.NumberFormat('en-IN',{style:'currency',currency:c,minimumFractionDigits:2,maximumFractionDigits:2}).format(Number.isFinite(n)?n:0)}catch(e){return '₹'+(n||0).toFixed(2)}}
