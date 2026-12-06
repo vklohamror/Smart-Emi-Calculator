@@ -22,6 +22,9 @@ jobs:
 
       - name: Create Android project
         run: |
+          sudo apt-get update -y
+          sudo apt-get install -y imagemagick
+
           P=android-build
           A=$P/app
           mkdir -p $A/src/main/java/com/vklohamror/smartemi
@@ -31,7 +34,9 @@ jobs:
           cp index.html $A/src/main/assets/index.html
 
           if [ -f icon.png ]; then
-            convert icon.png -resize 192x192 $A/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            convert icon.png -resize 192x192! $A/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          elif [ -f logo.png ]; then
+            convert logo.png -resize 192x192! $A/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           else
             convert -size 192x192 xc:'#E65100' $A/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           fi
