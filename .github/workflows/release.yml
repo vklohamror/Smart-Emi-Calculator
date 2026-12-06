@@ -66,7 +66,7 @@ jobs:
               namespace 'com.vklohamror.smartemi'
               compileSdk 35
               defaultConfig {
-                  applicationId 'com.vklohamror.smartemi'
+                  applicationId 'com.app.smartemicalculator'
                   minSdk 24
                   targetSdk 35
                   versionCode Integer.parseInt(System.getenv('RUN_NUMBER') ?: '1')
@@ -103,7 +103,7 @@ jobs:
                   android:usesCleartextTraffic="true"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar">
                   <activity
-                      android:name=".MainActivity"
+                      android:name="com.vklohamror.smartemi.MainActivity"
                       android:exported="true"
                       android:configChanges="orientation|screenSize|keyboardHidden">
                       <intent-filter>
