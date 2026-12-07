@@ -15,7 +15,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: 8.11.1
 
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$GITHUB_WORKSPACE/release.jks"
@@ -54,7 +54,7 @@ jobs:
 
           cat > $P/build.gradle <<'EOF'
           plugins {
-              id 'com.android.application' version '8.7.3' apply false
+              id 'com.android.application' version '8.9.1' apply false
           }
           EOF
 
@@ -64,12 +64,12 @@ jobs:
           }
           android {
               namespace 'com.vklohamror.smartemi'
-              compileSdk 35
+              compileSdk 36
               defaultConfig {
                   applicationId 'com.app.smartemicalculator'
                   minSdk 24
-                  targetSdk 35
-                  versionCode Integer.parseInt(System.getenv('RUN_NUMBER') ?: '1')
+                  targetSdk 36
+                  versionCode 100 + Integer.parseInt(System.getenv('RUN_NUMBER') ?: '1')
                   versionName '1.0.' + (System.getenv('RUN_NUMBER') ?: '1')
               }
               signingConfigs {
