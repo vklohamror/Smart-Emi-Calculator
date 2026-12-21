@@ -1,1 +1,9 @@
 
+{
+  "appId": "com.drexova.smartemi",
+  "appName": "Smart EMI Calculator",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
