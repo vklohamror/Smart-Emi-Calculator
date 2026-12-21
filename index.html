@@ -18,6 +18,7 @@ main{background:var(--bg);display:flex;flex-direction:column;width:100%;max-widt
 header{flex:0 0 auto;background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;padding:calc(20px + env(safe-area-inset-top)) 16px 20px;box-shadow:0 3px 12px #9a341222;z-index:2}
 .headrow{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;gap:10px}
 .logo{display:none}
+.brand{font-size:10px;letter-spacing:1.4px;font-weight:800;opacity:.95}
 .title{font-size:26px;line-height:1.15;font-weight:850}
 .sub{font-size:13px;opacity:.93;margin-top:5px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;flex:0 0 auto}
@@ -255,6 +256,7 @@ footer{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;ba
 const $=id=>document.getElementById(id);
 let lastResult='';
 let lastPdf=null;
+let lastBackPress=0;
 const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 const ALLOWED_CURRENCIES=new Set(['INR','USD','AED','GBP']);
 
@@ -269,7 +271,7 @@ function toast(m){
   t.textContent=String(m||'');
   t.style.display='block';
   clearTimeout(toast.t);
-  toast.t=setTimeout(()=>{t.style.display='none'},3000);
+  toast.t=setTimeout(()=>{t.style.display='none'},2200);
 }
 
 function money(n){
@@ -551,13 +553,45 @@ $('shShare').onclick=()=>{closeSheet();shareResult(activeResult());};
 $('shPdf').onclick=()=>{closeSheet();savePdf(activeResult());};
 $('shPrint').onclick=()=>{closeSheet();printPdf(activeResult());};
 
+/* ===== प्रोफेशनल बैक-बटन हैंडलर (Capacitor + WebView/Browser दोनों) ===== */
+function handleSmartBack(){
+  if($('pdfOverlay').classList.contains('show')){
+    $('pdfOverlay').classList.remove('show');
+    return true;
+  }
+  if($('sheet').classList.contains('show')){
+    closeSheet();
+    return true;
+  }
+  const active=document.querySelector('main section:not(.hidden)')?.id;
+  if(active&&active!=='emi'){
+    showTab('emi');
+    return true;
+  }
+  const now=Date.now();
+  if(now-lastBackPress<2000){
+    return false;
+  }
+  lastBackPress=now;
+  toast('बाहर निकलने के लिए दोबारा बैक दबाएँ');
+  return true;
+}
+
 if(window.Capacitor?.Plugins?.App){
   window.Capacitor.Plugins.App.addListener('backButton',()=>{
-    if($('pdfOverlay').classList.contains('show')){$('pdfOverlay').classList.remove('show');return;}
-    if($('sheet').classList.contains('show')){closeSheet();return;}
-    const active=document.querySelector('main section:not(.hidden)')?.id;
-    if(active&&active!=='emi'){showTab('emi');return;}
-    window.Capacitor.Plugins.App.exitApp();
+    const handled=handleSmartBack();
+    if(!handled)window.Capacitor.Plugins.App.exitApp();
+  });
+}else{
+  history.replaceState({smartEmiRoot:true},'');
+  history.pushState({smartEmiGuard:true},'');
+  window.addEventListener('popstate',()=>{
+    const handled=handleSmartBack();
+    if(handled){
+      history.pushState({smartEmiGuard:true},'');
+    }else{
+      history.back();
+    }
   });
 }
 
