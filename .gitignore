@@ -1,0 +1,8 @@
+*.jks
+*.keystore
+keystore.properties
+local.properties
+android/app/build/
+android/build/
+node_modules/
+.DS_Store
